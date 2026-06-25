@@ -1,20 +1,29 @@
 #!/usr/bin/env bash
 # Token Bar — barra de uso de contexto/tokens 0-100% na statusline.
 # Recebe JSON via stdin do Claude Code; imprime linha de status no stdout.
+# Sem dependencias externas — parsing via regex bash puro.
 input=$(cat)
 
-# jq ausente -> degrada sem quebrar a statusline
-if ! command -v jq >/dev/null 2>&1; then
-  printf "token-bar: instale jq"
-  exit 0
+# extrai used_percentage (int ou float)
+if [[ "$input" =~ \"used_percentage\"[[:space:]]*:[[:space:]]*([0-9]+) ]]; then
+  pct="${BASH_REMATCH[1]}"
+else
+  pct=0
 fi
 
-pct=$(echo "$input" | jq -r '.context_window.used_percentage // 0')
-pct=${pct%.*}                      # trunca decimal
-[ -z "$pct" ] && pct=0
+# display_name do modelo
+if [[ "$input" =~ \"display_name\"[[:space:]]*:[[:space:]]*\"([^\"]*)\" ]]; then
+  model="${BASH_REMATCH[1]}"
+else
+  model="?"
+fi
 
-model=$(echo "$input" | jq -r '.model.display_name // "?"')
-size=$(echo "$input" | jq -r '.context_window.context_window_size // 0')
+# context_window_size
+if [[ "$input" =~ \"context_window_size\"[[:space:]]*:[[:space:]]*([0-9]+) ]]; then
+  size="${BASH_REMATCH[1]}"
+else
+  size=0
+fi
 
 width=20                           # casas da barra
 filled=$(( pct * width / 100 ))

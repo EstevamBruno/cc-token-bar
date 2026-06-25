@@ -12,7 +12,7 @@ Opus [█████████░░░░░░░░░░░] 47% 200k
 
 ## Requisitos
 
-- [`jq`](https://jqlang.github.io/jq/) (`brew install jq` / `apt install jq`).
+Nenhum. Parsing em bash puro — sem dependências externas.
 
 ## Instalar
 
