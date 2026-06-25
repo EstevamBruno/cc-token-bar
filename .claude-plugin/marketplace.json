@@ -1,0 +1,20 @@
+{
+  "name": "cc-token-bar",
+  "owner": {
+    "name": "Bruno Kennedy",
+    "email": "bruno.kennedy@beedelivery.com.br"
+  },
+  "plugins": [
+    {
+      "name": "token-bar",
+      "source": "./plugins/token-bar",
+      "displayName": "Token Bar",
+      "description": "Barra de uso de contexto/tokens (0-100%) na statusline do Claude Code.",
+      "version": "1.0.0",
+      "author": { "name": "Bruno Kennedy" },
+      "license": "MIT",
+      "category": "utilities",
+      "keywords": ["statusline", "tokens", "context", "usage"]
+    }
+  ]
+}

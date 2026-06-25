@@ -1,0 +1,12 @@
+{
+  "name": "token-bar",
+  "displayName": "Token Bar",
+  "version": "1.0.0",
+  "description": "Barra de uso de contexto/tokens (0-100%) na statusline do Claude Code.",
+  "author": {
+    "name": "Bruno Kennedy",
+    "email": "bruno.kennedy@beedelivery.com.br"
+  },
+  "license": "MIT",
+  "keywords": ["statusline", "tokens", "context", "usage"]
+}
