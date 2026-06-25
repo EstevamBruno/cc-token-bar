@@ -17,7 +17,7 @@ Nenhum. Parsing em bash puro — sem dependências externas.
 ## Instalar
 
 ```
-/plugin marketplace add <seu-usuario>/cc-token-bar
+/plugin marketplace add EstevamBruno/cc-token-bar
 /plugin install token-bar@cc-token-bar
 ```
 
