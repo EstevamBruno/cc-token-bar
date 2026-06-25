@@ -12,7 +12,7 @@ Opus [█████████░░░░░░░░░░░] 47% 200k
 
 ## Requisitos
 
-Nenhum. Parsing em bash puro — sem dependências externas.
+Nenhum. Parsing em bash puro — sem dependências externas. Funciona em macOS, Linux e WSL.
 
 ## Instalar
 
@@ -21,9 +21,28 @@ Nenhum. Parsing em bash puro — sem dependências externas.
 /plugin install token-bar@cc-token-bar
 ```
 
-Reinicie o Claude Code. A barra aparece no rodapé.
+**Reinicie o Claude Code uma vez** após instalar.
 
-> Statusline executa shell — exige workspace confiável.
+> Plugins do Claude Code não podem registrar um `statusLine` diretamente. Por
+> isso o plugin usa um hook `SessionStart` que injeta a config no seu
+> `~/.claude/settings.json` no primeiro start (idempotente; não sobrescreve um
+> `statusLine` que você já tenha). A barra aparece a partir do start seguinte.
+
+Statusline executa shell — exige workspace confiável.
+
+### Instalação manual (alternativa)
+
+Se preferir não usar o hook, adicione você mesmo ao `~/.claude/settings.json`,
+apontando para o `statusline.sh` instalado pelo plugin:
+
+```json
+{
+  "statusLine": {
+    "type": "command",
+    "command": "bash /caminho/para/cc-token-bar/plugins/token-bar/bin/statusline.sh"
+  }
+}
+```
 
 ## Customizar
 
@@ -37,6 +56,9 @@ Edite `plugins/token-bar/bin/statusline.sh`:
 ```
 /plugin uninstall token-bar@cc-token-bar
 ```
+
+Remova também o bloco `statusLine` do seu `~/.claude/settings.json` (o hook não
+o remove automaticamente).
 
 ## Licença
 
